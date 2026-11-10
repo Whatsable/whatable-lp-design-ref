@@ -1,0 +1,299 @@
+/* Busy inbox · tokens from kit.css only (--s-*). Final state by default, motion under .mo */
+
+.s-busy-inbox-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  width: min(940px, 100%);
+  margin: 0 auto;
+  padding: 28px 0 12px;
+}
+
+/* a soft organic glow behind the calm list */
+.s-busy-inbox-blob {
+  position: absolute;
+  z-index: 0;
+  right: -4%;
+  top: 2%;
+  width: 62%;
+  height: 100%;
+  border-radius: 47% 53% 44% 56% / 55% 47% 53% 45%;
+  background: var(--s-accent-soft);
+  opacity: 0.7;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.s-busy-inbox-side {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+/* the lists overlap by ~40px; the busy list keeps that strip empty
+   (padding-right) so its badges are never hidden */
+.s-busy-inbox-side--before {
+  rotate: -1.5deg;
+  margin-top: 36px;
+  margin-right: -20px;
+}
+.s-busy-inbox-side--before .s-busy-inbox-list {
+  padding-right: 32px;
+}
+.s-busy-inbox-side--after {
+  z-index: 2;
+  rotate: 1deg;
+  margin-left: -20px;
+  align-items: flex-end;
+}
+
+/* the pill above each list */
+.s-busy-inbox-tag {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--s-fill);
+  color: var(--s-muted);
+  font: 500 13px/1 var(--s-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.s-busy-inbox-tag--after {
+  background: var(--s-ink);
+  color: var(--s-page);
+}
+
+/* the WhatsApp Business chat list, simplified */
+.s-busy-inbox-list {
+  width: 100%;
+  padding: 18px 8px 10px;
+  border-radius: var(--s-r-l);
+  background: var(--s-card);
+  border: 1px solid var(--s-card-line);
+  box-shadow: var(--s-shadow-lg);
+  font-family: var(--s-body);
+  color: var(--s-ink);
+}
+.s-busy-inbox-side--before .s-busy-inbox-list {
+  box-shadow: var(--s-shadow);
+}
+.s-busy-inbox-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px 10px;
+}
+.s-busy-inbox-head b {
+  font-family: var(--s-display);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+.s-busy-inbox-head span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--s-wa);
+}
+.s-busy-inbox-head .s-busy-inbox-calm {
+  color: var(--s-muted);
+}
+.s-busy-inbox-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.s-busy-inbox-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--s-r-s);
+}
+.s-busy-inbox-row + .s-busy-inbox-row {
+  box-shadow: inset 0 1px 0 var(--s-line);
+}
+.s-busy-inbox-face {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.s-busy-inbox-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.s-busy-inbox-txt b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.s-busy-inbox-txt span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  color: var(--s-muted);
+}
+.s-busy-inbox-row.is-unread .s-busy-inbox-txt span,
+.s-busy-inbox-row.is-yours .s-busy-inbox-txt span {
+  display: block;
+  color: var(--s-ink);
+}
+/* the reply after the ticks: one line, with an ellipsis */
+.s-busy-inbox-clip {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-style: normal;
+}
+.s-busy-inbox-ticks {
+  flex: none;
+  display: inline-flex;
+  color: var(--s-wa-tick);
+}
+/* time on the name's line, badge or pill under it (as in WhatsApp) */
+.s-busy-inbox-meta {
+  align-self: start;
+  padding-top: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--s-muted);
+}
+.s-busy-inbox-row.is-unread time {
+  color: var(--s-wa);
+  font-weight: 600;
+}
+.s-busy-inbox-badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--s-wa);
+  color: var(--s-wa-on);
+  font: 700 12px/22px var(--s-body);
+  font-style: normal;
+  text-align: center;
+}
+
+/* the one chat your AI leaves for you */
+.s-busy-inbox-row.is-yours {
+  background: var(--s-accent-soft);
+  box-shadow: none;
+}
+.s-busy-inbox-row.is-yours + .s-busy-inbox-row {
+  box-shadow: none;
+}
+.s-busy-inbox-you {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--s-accent);
+  color: var(--s-accent-ink);
+  font: 600 12px/1 var(--s-body);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.s-busy-inbox-cta {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- Motion (scroll-driven, under .mo) ---------- */
+
+.mo .s-busy-inbox-stage {
+  --e: min(1, calc(var(--v, 0) * 1.25));
+  --b: clamp(0, calc(var(--e) / 0.35), 1);
+  --a: clamp(0, calc((var(--e) - 0.3) / 0.3), 1);
+}
+.mo .s-busy-inbox-side--before {
+  opacity: var(--b);
+  transform: translate3d(0, calc((1 - var(--b)) * 32px), 0);
+}
+.mo .s-busy-inbox-side--before .s-busy-inbox-badge {
+  --k: clamp(0, calc((var(--e) - 0.12 - var(--i) * 0.04) / 0.12), 1);
+  transform: scale(calc(0.4 + var(--k) * 0.6));
+  opacity: var(--k);
+}
+.mo .s-busy-inbox-side--after,
+.mo .s-busy-inbox-blob {
+  opacity: var(--a);
+  transform: translate3d(calc((1 - var(--a)) * 48px), 0, 0);
+}
+.mo .s-busy-inbox-blob {
+  opacity: calc(var(--a) * 0.7);
+}
+.mo .s-busy-inbox-side--after .s-busy-inbox-row .s-busy-inbox-txt span {
+  --r: clamp(0, calc((var(--e) - 0.5 - var(--i) * 0.08) / 0.14), 1);
+  opacity: var(--r);
+  transform: translate3d(0, calc((1 - var(--r)) * 8px), 0);
+}
+.mo .s-busy-inbox-you {
+  --k: clamp(0, calc((var(--e) - 0.9) / 0.1), 1);
+  opacity: var(--k);
+  transform: scale(calc(0.6 + var(--k) * 0.4));
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 720px) {
+  .s-busy-inbox-stage {
+    display: flex;
+    flex-direction: column;
+    padding-top: 8px;
+  }
+  .s-busy-inbox-blob {
+    right: -10%;
+    top: auto;
+    bottom: -4%;
+    width: 100%;
+    height: 62%;
+  }
+  /* stacked: the calm list overlaps only the busy list's empty foot */
+  .s-busy-inbox-side--before {
+    width: 94%;
+    margin: 0;
+    rotate: -1.5deg;
+  }
+  .s-busy-inbox-side--before .s-busy-inbox-list {
+    padding: 14px 4px 44px;
+  }
+  .s-busy-inbox-side--after {
+    width: 94%;
+    margin: -40px 0 0 auto;
+    rotate: 1deg;
+  }
+  .s-busy-inbox-list {
+    padding: 14px 4px 6px;
+  }
+  .s-busy-inbox-row {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 9px 12px;
+  }
+  .s-busy-inbox-face {
+    width: 40px;
+    height: 40px;
+  }
+  .s-busy-inbox-head b {
+    font-size: 22px;
+  }
+  /* nothing under 13px on phone */
+  .s-busy-inbox-badge,
+  .s-busy-inbox-you {
+    font-size: 13px;
+  }
+}

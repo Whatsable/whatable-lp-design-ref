@@ -1,0 +1,118 @@
+/* =====================================================================
+   The token bridge. New sections use ONLY these --s-* tokens, never the
+   look's private tokens (--y-*, --bg, --fg-*) and never raw colours.
+   Each look maps its own palette here, so one section renders natively
+   in A, B, C and D. A new look = a new block of these variables.
+   ===================================================================== */
+
+/* B "Resend-confident" (dark metal, also has a light theme) */
+.lp {
+  --s-page: var(--bg);
+  --s-ink: var(--fg-hi);
+  --s-muted: var(--fg-2);
+  --s-card: var(--card-bg);
+  --s-card-line: var(--card-border);
+  --s-fill: var(--trig-bg, rgba(255, 255, 255, 0.04));
+  --s-line: var(--line-2);
+  --s-accent: var(--green);
+  --s-accent-ink: var(--green-ink, #03210f);
+  --s-accent-soft: var(--green-bg);
+  --s-label: var(--label);
+  --s-highlight: rgba(37, 211, 102, 0.28);
+  --s-shadow: var(--card-shadow);
+  --s-shadow-lg: var(--metal-big);
+  --s-r-l: 24px;
+  --s-r-m: 18px;
+  --s-r-s: 12px;
+  --s-display: var(--f-d);
+  --s-body: var(--f-b);
+  --s-mono: var(--f-m);
+  --s-h-weight: 600;
+  --s-track: -0.045em;
+  --s-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* WhatsApp's own UI colours, the same in every look. Only for drawn
+     WhatsApp UI (unread badges, read ticks), never as a page accent. */
+  --s-wa: #25d366;
+  --s-wa-on: #ffffff;
+  --s-wa-tick: #53bdeb;
+}
+
+/* A "Product-true" (calm, literal, light) */
+.lp.lpa {
+  --s-highlight: #d5f5df;
+  --s-r-l: 20px;
+  --s-r-m: 16px;
+  --s-r-s: 12px;
+  --s-h-weight: 700;
+  --s-track: -0.035em;
+}
+
+/* C "Pocket" (bold, huge statements) */
+.lp.lpc {
+  --s-highlight: #ffe7a3;
+  --s-r-l: 40px;
+  --s-r-m: 28px;
+  --s-r-s: 18px;
+  --s-h-weight: 900;
+  --s-track: -0.05em;
+}
+
+/* Connector pages (/your-ai family): every look reads the --y-* palette */
+.lp.lpy {
+  --s-page: var(--y-page);
+  --s-ink: var(--y-ink);
+  --s-muted: var(--y-muted);
+  --s-card: var(--y-card);
+  --s-card-line: var(--y-card-border);
+  --s-fill: var(--y-fill);
+  --s-line: var(--y-line);
+  --s-accent: var(--y-accent);
+  --s-accent-ink: var(--y-on-accent);
+  --s-accent-soft: var(--y-soft);
+  --s-label: var(--y-label);
+  --s-highlight: var(--y-mark-bg);
+  --s-shadow: var(--y-shadow);
+  --s-shadow-lg: var(--y-shadow-lg);
+  --s-r-l: var(--y-r-l);
+  --s-r-m: var(--y-r-m);
+  --s-r-s: var(--y-r-s);
+  --s-h-weight: var(--y-hw);
+  --s-track: var(--y-track);
+}
+
+/* ---------- Shared rhythm ---------- */
+
+.s-sec {
+  padding-top: clamp(72px, 9vw, 128px);
+  padding-bottom: clamp(72px, 9vw, 128px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 56px);
+}
+.s-sec + .s-sec {
+  padding-top: 0;
+}
+
+/* Library labels (only on /library) */
+.lib-tag {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 28px auto 0;
+  width: min(1200px, calc(100% - 32px));
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #1a0f0a;
+  color: #fff3e3;
+  font: 500 13px/1.4 var(--f-m), monospace;
+}
+.lib-tag b {
+  color: #ff5a1f;
+  font-weight: 500;
+}
+.lib-tag span {
+  opacity: 0.7;
+}

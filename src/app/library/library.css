@@ -1,0 +1,242 @@
+/* /library · the design-system index. Brand colours from the Half-cut board. */
+
+.lib {
+  --ink: #1a0f0a;
+  --cream: #fff3e3;
+  --tan: #ff5a1f;
+  --ember: #a8380c;
+  --blush: #ffd8c2;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--f-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: 0 clamp(16px, 4vw, 48px) 120px;
+}
+.lib a {
+  color: inherit;
+}
+.lib-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 22px 0;
+  font-size: 15px;
+}
+.lib-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lib-brand img {
+  width: 24px;
+  height: auto;
+}
+.lib-intro {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 104px) 0 clamp(40px, 6vw, 72px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.lib-eyebrow {
+  font-family: var(--f-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+.lib h1 {
+  margin: 0;
+  font-family: var(--f-brand);
+  font-weight: 600;
+  font-size: clamp(40px, 6.4vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  max-width: 980px;
+  text-wrap: balance;
+}
+.lib-intro p {
+  margin: 0;
+  max-width: 640px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: #5c4a3f;
+  text-wrap: pretty;
+}
+
+/* Look cards: each one is a real .lp wrapper, so it shows that look's live tokens */
+.lib-looks {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+.lib-look.lp {
+  min-height: 0;
+  border-radius: 28px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--s-page);
+  color: var(--s-ink);
+  box-shadow: 0 1px 0 rgba(26, 15, 10, 0.06), 0 30px 60px -40px rgba(26, 15, 10, 0.5);
+}
+.lib-look-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lib-look-top b {
+  display: block;
+  font-family: var(--s-display);
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.lib-look-top small {
+  color: var(--s-muted);
+  font-size: 13px;
+}
+.lib-look-k {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--s-ink);
+  color: var(--s-page);
+  font-family: var(--f-mono), monospace;
+  font-size: 15px;
+}
+.lib-look-spec {
+  font-family: var(--s-display);
+  font-weight: var(--s-h-weight);
+  letter-spacing: var(--s-track);
+  font-size: 34px;
+  line-height: 1;
+}
+.lib-look-line {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--s-muted);
+  min-height: 3em;
+}
+.lib-sw {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 8px;
+  font-family: var(--f-mono), monospace;
+  font-size: 11px;
+  color: var(--s-muted);
+}
+.lib-sw span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.lib-sw i {
+  height: 30px;
+  border-radius: var(--s-r-s);
+  border: 1px solid var(--s-line);
+}
+.lib-look-links {
+  margin-top: auto;
+  display: flex;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.lib-look-links a + a {
+  color: var(--s-muted);
+  font-weight: 500;
+}
+
+/* Section keys */
+.lib-cols {
+  max-width: 1240px;
+  margin: clamp(56px, 8vw, 96px) auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 40px;
+}
+.lib h2 {
+  margin: 0 0 10px;
+  font-family: var(--f-brand);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.lib-cols p,
+.lib-how p {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #5c4a3f;
+}
+.lib code,
+.lib pre {
+  font-family: var(--f-mono), monospace;
+  font-size: 13px;
+}
+.lib-keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lib-keys li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #f3dcc8;
+  font-family: var(--f-mono), monospace;
+  font-size: 13px;
+}
+.lib-custom {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lib-custom li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--blush);
+}
+.lib-custom b {
+  font-family: var(--f-mono), monospace;
+  font-weight: 500;
+}
+.lib-custom small {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.lib-custom code {
+  color: var(--ember);
+  font-size: 12px;
+}
+.lib-how {
+  max-width: 1240px;
+  margin: clamp(56px, 8vw, 96px) auto 0;
+}
+.lib-how pre {
+  margin: 0 0 14px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--cream);
+  line-height: 1.6;
+  overflow-x: auto;
+}
